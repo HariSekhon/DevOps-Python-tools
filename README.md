@@ -3,7 +3,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/harisekhon/devops-python-tools?logo=github)](https://github.com/HariSekhon/DevOps-Python-tools/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/harisekhon/devops-python-tools?logo=github)](https://github.com/HariSekhon/DevOps-Python-tools/network)
 [![GitHub Percentile](https://img.shields.io/badge/GitHub%20Percentile-Top%201%25-green?logo=github&logoColor=white)](https://github.com/HariSekhon)
-![This Repo Percentile](https://img.shields.io/badge/Repo%20Percentile-Top%201%25-green?logo=github&logoColor=white)
+![Repo Percentile](https://img.shields.io/badge/Repo%20Percentile-Top%201%25-green?logo=github&logoColor=white)
 [![LineCount](https://sloc.xyz/github/HariSekhon/DevOps-Python-tools/?badge-bg-color=2081C2)](https://github.com/boyter/scc/)
 [![Cocomo](https://sloc.xyz/github/HariSekhon/DevOps-Python-tools/?badge-bg-color=2081C2&category=cocomo)](https://github.com/boyter/scc/)
 [![License](https://img.shields.io/github/license/HariSekhon/DevOps-Python-tools)](https://github.com/HariSekhon/DevOps-Python-tools/blob/master/LICENSE)
