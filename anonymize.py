@@ -95,7 +95,7 @@ except ImportError as _:
     sys.exit(4)
 
 __author__ = 'Hari Sekhon'
-__version__ = '0.11.0'
+__version__ = '0.11.1'
 
 ip_regex = r'(?!127\.0\.0\.)' + ip_regex
 subnet_mask_regex = r'(?!127\.0\.0\.)' + subnet_mask_regex
@@ -852,6 +852,8 @@ class Anonymize(CLI):
         lineno = 0
         try:
             if filename == '-':
+                # replaced invalid non-UTF-8 bytes to avoid crashing out
+                sys.stdin.reconfigure(errors="replace")
                 for line in sys.stdin:
                     lineno += 1
                     line = anonymize(line)
