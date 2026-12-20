@@ -95,7 +95,7 @@ except ImportError as _:
     sys.exit(4)
 
 __author__ = 'Hari Sekhon'
-__version__ = '0.11.3'
+__version__ = '0.11.4'
 
 ip_regex = r'(?!127\.0\.0\.)' + ip_regex
 subnet_mask_regex = r'(?!127\.0\.0\.)' + subnet_mask_regex
@@ -383,9 +383,10 @@ class Anonymize(CLI):
                                  sep=arg_sep,
                                  pass_word_phrase=pass_word_phrase,
                                  pw=password_quoted),
-            'password4': r'([\.-]?(?:api-?)?(?:token|key){sep}){pw}'\
+            'password4': r'([\.-]?(?:api-?)?token{sep}){pw}'\
                          .format(sep=arg_sep,
                                  pw=password_quoted),
+            'password5': r'(\w_key{sep})\S+'.format(sep=arg_sep),
             'ip': r'(?<!\d\.)' + ip_regex + r'/\d{1,2}',
             'ip2': r'(?<!\d\.)' + ip_regex + r'(?!\w*[.-]\w)',
             'ip3': aws_host_ip_regex + r'(?!-)',
@@ -498,6 +499,7 @@ class Anonymize(CLI):
             'password2': r'\1<user>:<password>',
             'password3': r'\1<user>\2<password>',
             'password4': r'\1<token>',
+            'password5': r'\1<key>',
             'ip': r'<ip_x.x.x.x>/<cidr_mask>',
             'ip2': r'<ip_x.x.x.x>',
             'ip3': r'<ip-x-x-x-x>',
