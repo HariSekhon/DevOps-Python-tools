@@ -95,7 +95,7 @@ except ImportError as _:
     sys.exit(4)
 
 __author__ = 'Hari Sekhon'
-__version__ = '0.11.2'
+__version__ = '0.11.3'
 
 ip_regex = r'(?!127\.0\.0\.)' + ip_regex
 subnet_mask_regex = r'(?!127\.0\.0\.)' + subnet_mask_regex
@@ -286,7 +286,7 @@ class Anonymize(CLI):
         # don't use this simpler one as we want to catch everything inside quotes eg. 'my secret'
         #password_quoted = r'\S+'
         password_quoted = r'(?:\'[^\']+\'|"[^"]+"|\S+)'
-        user_name = r'(?:user(?:[_-]?name)?|uid)'
+        user_name = r'(?:(?:user|org|organization)(?:[\s_-]?(?:name|id))?|uid)'
         group_name = r'group(?:-?name)?'
         arg_sep = r'[=\s:]+'
         # openssl uses -passin switch
@@ -518,7 +518,7 @@ class Anonymize(CLI):
             'proxy': r'proxy <proxy_host> port <proxy_port>',
             'proxy2': r'Connected to <proxy_host> (<proxy_ip>) port <proxy_port>',
             'proxy3': r'\1<proxy_ip>',
-            'http_auth': r'$1<user>:<password>@',
+            'http_auth': r'\1<user>:<password>@',
             'http_auth2': r'\1\'<proxy_user>\2\3/',
             'http_auth3': r'Authorization: Basic <token>',
             'http_auth4': r'\1<token>',
