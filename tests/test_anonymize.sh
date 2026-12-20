@@ -496,6 +496,11 @@ dest[142]="ERROR: AnalysisException: Failed to load metadata for table: '<table>
 src[143]="PS /pwd> Connect-AppVeyorToComputer -AppVeyorUrl https://ci.appveyor.com -ApiToken a12bcdef3a45b6cdefab"
 dest[143]="PS /pwd> Connect-AppVeyorToComputer -AppVeyorUrl https://<fqdn> -ApiToken <token>"
 
+src[144]="export ORGANIZATION_ID=some-thing"
+dest[144]="export ORGANIZATION_ID=<user>"
+
+src[145]="export SOME_KEY=some-thing_"
+dest[145]="export SOME_KEY=<key>"
 
 # TODO: move proxy hosts to host matches and re-enable
 #src[103]="proxy blah port 8080"
