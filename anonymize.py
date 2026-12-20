@@ -95,7 +95,7 @@ except ImportError as _:
     sys.exit(4)
 
 __author__ = 'Hari Sekhon'
-__version__ = '0.11.4'
+__version__ = '0.11.6'
 
 ip_regex = r'(?!127\.0\.0\.)' + ip_regex
 subnet_mask_regex = r'(?!127\.0\.0\.)' + subnet_mask_regex
@@ -698,7 +698,7 @@ class Anonymize(CLI):
         host = self.get_opt('host')
         if self.get_opt('hash_hostnames'):
             host = True
-            self.hash_salt = md5(open(__file__).read()).hexdigest()
+            self.hash_salt = md5(open(__file__, 'rb').read()).hexdigest()
             # will end up double hashing FQDNs that are already hashed to 12 char alnum
             self.replacements['hostname'] = lambda match: r'{hostname}:{port}'\
                                             .format(hostname=self.hash_host(match.group(1)), port=match.group(2))
@@ -749,7 +749,7 @@ class Anonymize(CLI):
         #hashed_hostname = md5(self.hash_salt + shortname).hexdigest()[:12]
         #if domain:
         #    hashed_hostname += '.' + '<domain>'
-        hashed_hostname = md5(self.hash_salt + host).hexdigest()[:12]
+        hashed_hostname = md5((self.hash_salt + host).encode('utf-8')).hexdigest()[:12]
         return hashed_hostname
 
     def _is_anonymization_selected(self):
