@@ -4,7 +4,7 @@
 #  Author: Hari Sekhon
 #  Date: 2024-08-22 01:58:12 +0200 (Thu, 22 Aug 2024)
 #
-#  https///github.com/HariSekhon/DevOps-Python-tools
+#  https://github.com/HariSekhon/DevOps-Python-tools
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
