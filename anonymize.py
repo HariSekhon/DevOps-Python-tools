@@ -95,7 +95,7 @@ except ImportError as _:
     sys.exit(4)
 
 __author__ = 'Hari Sekhon'
-__version__ = '0.11.6'
+__version__ = '0.11.7'
 
 ip_regex = r'(?!127\.0\.0\.)' + ip_regex
 subnet_mask_regex = r'(?!127\.0\.0\.)' + subnet_mask_regex
@@ -422,7 +422,7 @@ class Anonymize(CLI):
             #'proxy3': r'(Via:\s\S+\s)' + ip_regex + '.*',
             'http_auth': r'(https?:\/\/)[^:]+:[^\@]*\@',
             'http_auth2': r'(Proxy auth using \w+ with user )([\'"]).+([\'"])',
-            'http_auth3': r'\bAuthorization:\s+Basic\s+[A-Za-z0-9]+',
+            'http_auth3': r'\b((?:Proxy-)?Authorization:\s+(?:Basic|Bearer|Digest)\s+)[A-Za-z0-9+\/=]+',
             'http_auth4': r'(\btoken:\s+)[A-Za-z0-9]+',
             'cisco': r'username .+ (?:password|secret) .*?$',
             'cisco2': r'password (?!<(?:cisco_)?password>).*?$',
@@ -522,7 +522,7 @@ class Anonymize(CLI):
             'proxy3': r'\1<proxy_ip>',
             'http_auth': r'\1<user>:<password>@',
             'http_auth2': r'\1\'<proxy_user>\2\3/',
-            'http_auth3': r'Authorization: Basic <token>',
+            'http_auth3': r'\1<token>',
             'http_auth4': r'\1<token>',
             'cisco': r'username <username> password <password>',
             'cisco2': r'password <cisco_password>',
