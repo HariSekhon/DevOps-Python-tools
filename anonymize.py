@@ -422,7 +422,7 @@ class Anonymize(CLI):
             #'proxy3': r'(Via:\s\S+\s)' + ip_regex + '.*',
             'http_auth': r'(https?:\/\/)[^:]+:[^\@]*\@',
             'http_auth2': r'(Proxy auth using \w+ with user )([\'"]).+([\'"])',
-            'http_auth3': r'\b((?:Proxy-)?Authorization:\s+(?:Basic|Bearer|Digest)\s+)[A-Za-z0-9+\/=]+',
+            'http_auth3': r'\b((?:Proxy-)?Authorization:\s+(?:Basic|Bearer)\s+)[A-Za-z0-9._~+/-]+=*',
             'http_auth4': r'(\btoken:\s+)[A-Za-z0-9]+',
             'cisco': r'username .+ (?:password|secret) .*?$',
             'cisco2': r'password (?!<(?:cisco_)?password>).*?$',
