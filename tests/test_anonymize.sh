@@ -606,7 +606,11 @@ dest[905]="Authorization: Basic <token>"
 src[906]="Authorization: Bearer xyz"
 dest[906]="Authorization: Bearer <token>"
 
+src[907]="Authorization: Bearer fakeTestOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature-_="
+dest[907]="Authorization: Bearer <token>"
+
 args="--http-auth"
+run_tests 905 906 907
 
 #if [ -n "$parallel" ]; then
 #    # can't trust exit code for parallel yet, only for quick local testing
