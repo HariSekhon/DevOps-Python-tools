@@ -596,6 +596,18 @@ dest[904]="some description <cisco_description>"
 args="--network"
 #run_tests 903 904  # ignore_run_unqualified
 
+#echo
+#echo "Running HTTP Auth Specific Tests:"
+#echo
+
+src[905]="Authorization: Basic ab+cd/ef="
+dest[905]="Authorization: Basic <token>"
+
+src[906]="Authorization: Bearer xyz"
+dest[906]="Authorization: Bearer <token>"
+
+args="--http-auth"
+
 #if [ -n "$parallel" ]; then
 #    # can't trust exit code for parallel yet, only for quick local testing
 #    exit 1
