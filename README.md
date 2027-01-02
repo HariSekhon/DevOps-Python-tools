@@ -107,6 +107,8 @@
 [![Python 3.10](https://github.com/HariSekhon/DevOps-Python-tools/workflows/Python%203.10/badge.svg)](https://github.com/HariSekhon/DevOps-Python-tools/actions?query=workflow%3A%22Python+3.10%22)
 [![Python 3.11](https://github.com/HariSekhon/DevOps-Python-tools/workflows/Python%203.11/badge.svg)](https://github.com/HariSekhon/DevOps-Python-tools/actions?query=workflow%3A%22Python+3.11%22)
 
+[![DeepWiki](https://img.shields.io/badge/DeepWiki-Documentation-0052CC?logo=googledocs&logoColor=white)](https://deepwiki.com/HariSekhon/DevOps-Python-tools)
+
 [git.io/pytools](https://git.io/pytools)
 
 ## AWS, Docker, Spark, Hadoop, HBase, Hive, Impala, Python & Linux Tools
